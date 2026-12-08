@@ -861,23 +861,28 @@ h1 {
 /* Small phones: keep logo + UA|EN + contact button + burger on one line */
 @media (max-width: 440px) {
   .nav-bar {
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(8px, env(safe-area-inset-right));
-    gap: 6px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+    gap: 4px;
   }
   .logo { gap: 6px; }
   .logo-text { font-size: 14px; }
-  .lang { margin-right: 2px; gap: 5px; }
-  .btn-nav { padding: 0 13px; }
+  .lang { margin-right: 0; gap: 5px; }
+  .btn-nav { padding: 0 12px; }
 }
 
-@media (max-width: 359px) {
-  .nav-bar { gap: 4px; }
+@media (max-width: 374px) {
+  .nav-bar {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(4px, env(safe-area-inset-right));
+  }
   .logo { gap: 5px; }
+  .logo-mark { width: 14px; height: 14px; }
   .logo-text { font-size: 13px; }
-  .lang { margin-right: 0; gap: 4px; font-size: 12px; }
-  .btn-nav { padding: 0 11px; font-size: 13px; }
-  .nav-toggle { width: 40px; }
+  .lang { gap: 4px; font-size: 12px; }
+  .nav-tools { gap: 2px; }
+  .btn-nav { padding: 0 10px; font-size: 13px; }
+  .nav-toggle { width: 38px; }
 }
 
 @media print {
