@@ -150,6 +150,29 @@ a:hover { text-decoration: underline; }
 
 .nav-panel a:hover { opacity: 1; text-decoration: none; }
 
+/* Language switcher UA | EN */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lang a {
+  color: var(--muted);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.lang a:hover { color: var(--ink); text-decoration: none; }
+.lang a[aria-current="page"] { color: var(--ink); }
+.lang-sep { color: rgba(0, 0, 0, 0.22); font-weight: 400; }
+
 .nav-tools {
   margin-left: auto;
   display: flex;
@@ -433,6 +456,18 @@ h1 {
 
 .cols-3 p { color: var(--muted); }
 
+/* «Кому це підходить»: wider block so each card title fits on one line on desktop */
+#audience .wrap {
+  width: min(1440px, calc(100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+}
+
+#audience .cols-3 { gap: 40px 32px; }
+
+/* Headings use text-wrap: balance, which splits a title into two even lines
+   even when it fits on one. Let the audience card titles use the full width. */
+#audience .cols-3 h3 { text-wrap: wrap; }
+
+
 .fns {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
@@ -630,6 +665,16 @@ h1 {
 
 .price-notes p + p { margin-top: 8px; }
 
+.ai-note {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
 .pilot {
   color: var(--ink);
   font-size: 18px;
@@ -785,7 +830,9 @@ h1 {
 }
 
 @media (max-width: 640px) {
-  .wrap { width: min(var(--wrap), calc(100% - 32px)); }
+  .wrap,
+  #audience .wrap { width: min(var(--wrap), calc(100% - 32px)); }
+  .lang { margin-right: 4px; gap: 6px; }
   .section { padding: 76px 0; }
   .hero { padding: 48px 0 64px; }
   .section-head { margin-bottom: 36px; }
@@ -809,6 +856,28 @@ h1 {
     transition: none;
   }
   .burger, .burger::before, .burger::after { transition: none; }
+}
+
+/* Small phones: keep logo + UA|EN + contact button + burger on one line */
+@media (max-width: 440px) {
+  .nav-bar {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+  .logo { gap: 6px; }
+  .logo-text { font-size: 14px; }
+  .lang { margin-right: 2px; gap: 5px; }
+  .btn-nav { padding: 0 13px; }
+}
+
+@media (max-width: 359px) {
+  .nav-bar { gap: 4px; }
+  .logo { gap: 5px; }
+  .logo-text { font-size: 13px; }
+  .lang { margin-right: 0; gap: 4px; font-size: 12px; }
+  .btn-nav { padding: 0 11px; font-size: 13px; }
+  .nav-toggle { width: 40px; }
 }
 
 @media print {

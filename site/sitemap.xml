@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sv-digital-agency.github.io/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sv-digital-agency.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sv-digital-agency.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sv-digital-agency.github.io/"/>
+  </url>
+  <url>
+    <loc>https://sv-digital-agency.github.io/en/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sv-digital-agency.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sv-digital-agency.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sv-digital-agency.github.io/"/>
   </url>
 </urlset>

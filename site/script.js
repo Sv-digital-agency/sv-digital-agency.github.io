@@ -15,6 +15,10 @@ const TELEGRAM_URL = "https://t.me/SV_DIGITAL_AGENCY";
     telegramLinks[i].setAttribute("rel", "noopener noreferrer");
   }
 
+  var isEnglish = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var MENU_OPEN_LABEL = isEnglish ? "Open menu" : "Відкрити меню";
+  var MENU_CLOSE_LABEL = isEnglish ? "Close menu" : "Закрити меню";
+
   var nav = document.getElementById("nav");
   var toggle = document.getElementById("nav-toggle");
   var panel = document.getElementById("nav-panel");
@@ -23,13 +27,13 @@ const TELEGRAM_URL = "https://t.me/SV_DIGITAL_AGENCY";
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Відкрити меню");
+    toggle.setAttribute("aria-label", MENU_OPEN_LABEL);
   }
 
   function openMenu() {
     nav.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
-    toggle.setAttribute("aria-label", "Закрити меню");
+    toggle.setAttribute("aria-label", MENU_CLOSE_LABEL);
   }
 
   if (toggle && nav && panel) {
